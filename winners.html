@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SDITS — Top Performers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1116;
+    --panel:#151A21;
+    --panel-2:#1B222B;
+    --line: rgba(255,255,255,0.08);
+    --paper:#EDEAE1;
+    --gold:#E8B94B;
+    --silver:#B9C3CC;
+    --bronze:#C97A4A;
+    --volt:#7CF29C;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{
+    background: #0A0C10;
+    font-family:'IBM Plex Sans', sans-serif;
+  }
+  body{
+    display:flex;
+    justify-content:center;
+    padding: 40px 16px;
+  }
+  .poster{
+    width: 100%;
+    max-width: 900px;
+    background:
+      radial-gradient(circle at 12% -10%, rgba(124,242,156,0.10), transparent 45%),
+      radial-gradient(circle at 100% 0%, rgba(232,185,75,0.08), transparent 40%),
+      var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* header */
+  .header{
+    padding: 44px 44px 28px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .eyebrow-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom: 18px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--volt);
+    text-transform: uppercase;
+  }
+  .badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: rgba(237,234,225,0.55);
+    border: 1px solid var(--line);
+    padding: 5px 10px;
+    border-radius: 100px;
+  }
+  h1{
+    font-family:'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 9vw, 96px);
+    line-height: 0.92;
+    color: var(--paper);
+    letter-spacing: 0.01em;
+  }
+  h1 span{
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--paper);
+  }
+  .subhead{
+    margin-top: 14px;
+    font-size: 16px;
+    color: rgba(237,234,225,0.62);
+    max-width: 46ch;
+    line-height: 1.5;
+  }
+  .subhead b{ color: var(--paper); font-weight: 600; }
+
+  /* stat strip */
+  .stats{
+    display:grid;
+    grid-template-columns: repeat(3,1fr);
+    border-bottom: 1px solid var(--line);
+  }
+  .stat{
+    padding: 22px 44px;
+    border-right: 1px solid var(--line);
+  }
+  .stat:last-child{ border-right: none; }
+  .stat .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--paper);
+  }
+  .stat .lbl{
+    margin-top: 4px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(237,234,225,0.45);
+  }
+
+  /* podium */
+  .podium-wrap{
+    padding: 56px 44px 24px;
+  }
+  .podium{
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items:end;
+    gap: 14px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .place{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .medal{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+  .card{
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 12px;
+    text-align:center;
+  }
+  .name{
+    font-family:'IBM Plex Sans', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--paper);
+    line-height:1.25;
+  }
+  .uname{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: rgba(237,234,225,0.42);
+    margin-top: 3px;
+  }
+  .lp{
+    margin-top: 10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 18px;
+  }
+  .lp small{
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing:0.08em;
+    color: rgba(237,234,225,0.4);
+    margin-left: 3px;
+  }
+  .block{
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 6px 6px 0 0;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding-top: 14px;
+    font-family:'Bebas Neue', sans-serif;
+    color: rgba(10,12,16,0.75);
+  }
+  .rank-num{ font-size: 34px; }
+
+  .p1 .medal{ color: var(--gold); }
+  .p2 .medal{ color: var(--silver); }
+  .p3 .medal{ color: var(--bronze); }
+  .p1 .lp{ color: var(--gold); }
+  .p2 .lp{ color: var(--silver); }
+  .p3 .lp{ color: var(--bronze); }
+
+  .p1 .block{ height: 108px; background: linear-gradient(180deg, var(--gold), #B98E2E); }
+  .p2 .block{ height: 76px; background: linear-gradient(180deg, var(--silver), #838E97); }
+  .p3 .block{ height: 58px; background: linear-gradient(180deg, var(--bronze), #965E36); }
+
+  .p2{ order: 1; }
+  .p1{ order: 2; }
+  .p3{ order: 3; }
+
+  /* footer */
+  .footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding: 26px 44px 40px;
+    border-top: 1px solid var(--line);
+    margin-top: 30px;
+  }
+  .footer-left{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: rgba(237,234,225,0.4);
+    letter-spacing: 0.05em;
+  }
+  .footer-left b{ color: var(--volt); }
+  .footer-right{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: rgba(237,234,225,0.3);
+    text-align:right;
+  }
+
+  @media (max-width: 480px){
+    .header{ padding: 32px 24px 22px; }
+    .stat{ padding: 18px 16px; }
+    .podium-wrap{ padding: 40px 20px 10px; }
+    .footer{ padding: 22px 24px 30px; flex-direction:column; align-items:flex-start; gap:8px;}
+    .footer-right{ text-align:left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="poster">
+
+  <div class="header">
+    <div class="eyebrow-row">
+      <div class="eyebrow">Leaderboard · Group A</div>
+      <div class="badge">Rank #22 of 33</div>
+    </div>
+    <h1>TOP<br><span>PERFORMERS</span></h1>
+    <p class="subhead">
+      Shri Dadaji Institute of Technology &amp; Science — the three highest LP earners driving the institute's standing on the board.
+    </p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="num">4,095</div>
+      <div class="lbl">College total LP</div>
+    </div>
+    <div class="stat">
+      <div class="num">17</div>
+      <div class="lbl">Registrations</div>
+    </div>
+    <div class="stat">
+      <div class="num">1,000</div>
+      <div class="lbl">Top individual LP</div>
+    </div>
+  </div>
+
+  <div class="podium-wrap">
+    <div class="podium">
+
+      <div class="place p2">
+        <div class="medal">SILVER · #2</div>
+        <div class="card">
+          <div class="name">Karishma Kumrawat</div>
+          <div class="uname">@karishma_kumrawat</div>
+          <div class="lp">565<small>LP</small></div>
+        </div>
+        <div class="block"><span class="rank-num">2</span></div>
+      </div>
+
+      <div class="place p1">
+        <div class="medal">GOLD · #1</div>
+        <div class="card">
+          <div class="name">Mahenur Bano</div>
+          <div class="uname">@mahenur_khan</div>
+          <div class="lp">1,000<small>LP</small></div>
+        </div>
+        <div class="block"><span class="rank-num">1</span></div>
+      </div>
+
+      <div class="place p3">
+        <div class="medal">BRONZE · #3</div>
+        <div class="card">
+          <div class="name">Chandni Yadav</div>
+          <div class="uname">@chandniyadav5</div>
+          <div class="lp">460<small>LP</small></div>
+        </div>
+        <div class="block"><span class="rank-num">3</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">SHRI DADAJI INSTITUTE OF TECHNOLOGY &amp; SCIENCE &nbsp;·&nbsp; <b>KHANDWA, MP</b></div>
+    <div class="footer-right">SOURCE: WINNERS OF EVERY COLLEGES — GROUP A</div>
+  </div>
+
+</div>
+
+</body>
+</html>
